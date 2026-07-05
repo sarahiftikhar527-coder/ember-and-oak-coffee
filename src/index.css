@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-espresso-900 text-cream-200 font-body antialiased;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(198, 149, 44, 0.07), transparent 45%),
+      radial-gradient(circle at 85% 20%, rgba(176, 83, 42, 0.08), transparent 50%);
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-cream-100;
+  }
+
+  ::selection {
+    @apply bg-gold-500/30 text-cream-100;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D9A94A;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.25em] text-gold-500;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-500 px-6 py-3 font-body text-sm font-semibold text-espresso-950 transition-all duration-300 hover:bg-gold-400 hover:shadow-[0_0_0_4px_rgba(198,149,44,0.15)] active:scale-[0.98];
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream-200/25 px-6 py-3 font-body text-sm font-semibold text-cream-200 transition-all duration-300 hover:border-gold-500/60 hover:text-gold-400 active:scale-[0.98];
+  }
+
+  .grain-overlay {
+    @apply pointer-events-none fixed inset-0 z-[1] bg-grain;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
